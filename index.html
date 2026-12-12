@@ -73,7 +73,7 @@ footer small{display:block;opacity:.5;margin-top:22px;font-size:12px}
     <p class="lead">Tocá, descargá y usala hoy. Sin registrarte.</p>
     <div class="grid">
 
-      <article class="card">
+      <article class="card" data-desde="2026-12-16T19:23:00-03:00" hidden>
         <img src="img/tapa-laburo.webp" alt="Tapa de la guía La IA en tu laburo" loading="lazy">
         <div>
           <div class="k">Nueva · Laburo</div>
@@ -154,6 +154,12 @@ footer small{display:block;opacity:.5;margin-top:22px;font-size:12px}
   </div>
 </footer>
 
-  <script data-goatcounter="https://agustinguias.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+  <script>
+// Cada guía aparece recién cuando sale su video (data-desde = fecha y hora de publicación).
+document.querySelectorAll('[data-desde]').forEach(function (el) {
+  if (Date.now() >= Date.parse(el.getAttribute('data-desde'))) el.hidden = false;
+});
+</script>
+<script data-goatcounter="https://agustinguias.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
