@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>¿Pasarías esta entrevista? · Simulador gratis</title>
+<meta name="description" content="Las 5 preguntas que te hacen en todas las entrevistas, con reloj, qué buscan y una respuesta modelo. Gratis. Por @agustinviglianchino">
+<meta property="og:title" content="¿Pasarías esta entrevista? 🎤">
+<meta property="og:description" content="5 preguntas reales, 60 segundos cada una. Gratis.">
+<meta name="theme-color" content="#14183a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --noche:#14183a; --ama:#FFC93C; --nar:#FF7A2F; --verde:#3DDC84; --rojo:#FF5C5C; --gris:#b9bde0; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--noche); color:#fff; font-family:Inter,system-ui,sans-serif; }
+  body { min-height:100vh; background:radial-gradient(circle at 50% 0%, #2f3780 0, var(--noche) 60%); }
+  .app { max-width:480px; margin:0 auto; padding:24px 18px 40px; min-height:100vh; display:flex; flex-direction:column; }
+  .anton { font-family:Anton,Impact,sans-serif; text-transform:uppercase; letter-spacing:.5px; }
+  .chip { display:inline-block; background:var(--nar); font-weight:900; padding:6px 14px; border-radius:10px; font-size:14px; }
+  h1 { font-size:56px; line-height:.95; margin:18px 0 10px; }
+  h1 span { color:var(--ama); }
+  p.sub { color:var(--gris); font-size:18px; line-height:1.4; margin:0 0 18px; }
+  .lista { list-style:none; padding:0; margin:0 0 22px; }
+  .lista li { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:14px; padding:12px 14px; margin-bottom:8px; font-weight:700; font-size:16px; }
+  h3 { font-size:15px; color:var(--gris); margin:0 0 10px; text-transform:uppercase; letter-spacing:1px; }
+  .puestos { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px; }
+  .puestos button { background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.14); color:#fff; border-radius:16px; padding:14px 8px; font-weight:800; font-size:15px; }
+  .puestos button b { display:block; font-size:32px; margin-bottom:4px; }
+  .puestos button.sel { background:var(--ama); color:#111; border-color:var(--ama); }
+  button { font-family:inherit; cursor:pointer; border:0; }
+  .btn { width:100%; background:var(--ama); color:#111; font-weight:900; font-size:20px; padding:18px; border-radius:18px; box-shadow:0 6px 0 #c99a1a; }
+  .btn:active { transform:translateY(3px); box-shadow:0 3px 0 #c99a1a; }
+  .btn:disabled { opacity:.35; box-shadow:none; }
+  .btn.sec { background:rgba(255,255,255,.1); color:#fff; box-shadow:none; border:1px solid rgba(255,255,255,.2); font-size:17px; padding:15px; }
+  .btn + .btn { margin-top:12px; }
+  .pie { margin-top:auto; padding-top:22px; text-align:center; color:var(--gris); font-size:14px; }
+  .pie a { color:var(--ama); font-weight:800; text-decoration:none; }
+  .barra { height:8px; background:rgba(255,255,255,.12); border-radius:4px; overflow:hidden; margin:6px 0 18px; }
+  .barra i { display:block; height:100%; background:var(--ama); transition:width .3s; }
+  .num { color:var(--gris); font-weight:800; font-size:15px; }
+  .entrev { display:flex; align-items:center; gap:10px; color:var(--gris); font-size:15px; font-weight:700; margin-bottom:8px; }
+  .entrev b { font-size:30px; }
+  .preg { font-size:32px; font-weight:900; line-height:1.15; margin:0 0 20px; }
+  .reloj { position:relative; width:170px; height:170px; margin:6px auto 14px; }
+  .reloj svg { transform:rotate(-90deg); }
+  .reloj .t { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+  .reloj .t b { font-family:Anton,Impact,sans-serif; font-size:56px; line-height:1; }
+  .reloj .t small { color:var(--gris); font-size:13px; font-weight:700; }
+  .reloj.poco b { color:var(--rojo); }
+  .hablá { text-align:center; color:var(--gris); font-size:16px; margin:0 0 18px; }
+  .card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:15px 17px; margin-bottom:12px; font-size:16px; line-height:1.45; }
+  .card .k { font-weight:900; font-size:14px; text-transform:uppercase; letter-spacing:.5px; margin-bottom:4px; }
+  .card.busca .k { color:var(--ama); }
+  .card.error .k { color:var(--rojo); }
+  .card.modelo { background:rgba(61,220,132,.1); border-color:rgba(61,220,132,.35); }
+  .card.modelo .k { color:var(--verde); }
+  .card.modelo q { font-style:italic; quotes:"«" "»"; }
+  .bloq { position:relative; }
+  .bloq .tapa { position:absolute; left:0; right:0; bottom:0; top:30px; border-radius:18px; background:rgba(20,24,58,.55); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); display:flex; flex-direction:column; gap:6px; align-items:center; justify-content:center; text-align:center; padding:10px; }
+  .bloq .tapa button { background:var(--nar); color:#fff; font-weight:900; font-size:17px; padding:12px 18px; border-radius:14px; }
+  .bloq .tapa small { color:#fff; font-size:13px; font-weight:700; opacity:.85; }
+  .bloq.abierto .tapa { display:none; }
+  .auto { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:6px 0 16px; }
+  .auto button { background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.14); color:#fff; border-radius:14px; padding:12px 4px; font-weight:800; font-size:14px; }
+  .auto button b { display:block; font-size:26px; }
+  .auto button.sel { background:var(--ama); color:#111; border-color:var(--ama); }
+  .res-emoji { font-size:92px; text-align:center; animation:pop .5s ease-out; }
+  @keyframes pop { 0% { transform:scale(.2) rotate(-20deg); } 70% { transform:scale(1.15); } 100% { transform:scale(1); } }
+  .res-nombre { text-align:center; font-size:44px; line-height:1; margin:6px 0; color:var(--ama); }
+  .res-nota { text-align:center; font-size:20px; font-weight:800; margin:0 0 18px; }
+  .res-nota b { font-family:Anton,Impact,sans-serif; font-size:40px; color:#fff; }
+  .det div { display:flex; align-items:center; gap:10px; font-size:15px; font-weight:700; margin:7px 0; }
+  .det span.l { flex:1; }
+  .pasos { background:#fff; color:#111; border-radius:20px; padding:18px; margin-top:14px; font-size:16px; line-height:1.4; }
+  .pasos ol { margin:8px 0 12px 20px; padding:0; }
+  .pasos li { margin-bottom:6px; }
+  .pasos .fila { display:flex; gap:8px; }
+  .pasos .fila button { flex:1; background:#111; color:var(--ama); font-weight:900; font-size:15px; padding:12px 8px; border-radius:12px; }
+  .oculto { display:none !important; }
+  .aviso { text-align:center; color:var(--gris); font-size:13px; margin-top:10px; min-height:16px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- INICIO -->
+  <section id="inicio">
+    <span class="chip">🎤 SIMULADOR GRATIS</span>
+    <h1 class="anton">¿Pasarías esta <span>entrevista?</span></h1>
+    <p class="sub">Las 5 preguntas que te hacen en casi todas las entrevistas. Tenés 60 segundos para responder cada una <b>en voz alta</b>, como si estuvieras ahí.</p>
+    <h3>¿Para qué puesto?</h3>
+    <div class="puestos" id="puestos"></div>
+    <button class="btn" id="empezar" disabled>Empezar la entrevista 🎤</button>
+    <p class="aviso">Gratis · sin registrarte · no se graba tu voz</p>
+  </section>
+
+  <!-- PREGUNTA -->
+  <section id="pregunta" class="oculto">
+    <div class="num" id="num"></div>
+    <div class="barra"><i id="prog"></i></div>
+    <div class="entrev"><b>🧑‍💼</b> La entrevistadora te pregunta:</div>
+    <p class="preg" id="preg"></p>
+    <div id="fase-reloj">
+      <div class="reloj" id="reloj">
+        <svg width="170" height="170"><circle cx="85" cy="85" r="76" stroke="rgba(255,255,255,.12)" stroke-width="12" fill="none"/><circle id="arco" cx="85" cy="85" r="76" stroke="#FFC93C" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="477.5" stroke-dashoffset="0"/></svg>
+        <div class="t"><b id="seg">60</b><small>segundos</small></div>
+      </div>
+      <p class="hablá">🗣️ Respondé en voz alta, ahora.</p>
+      <button class="btn" id="listo">Ya respondí ✓</button>
+    </div>
+    <div id="fase-ver" class="oculto">
+      <div class="card busca"><div class="k">🎯 Qué buscan con esta pregunta</div><div id="busca"></div></div>
+      <div class="card error"><div class="k">❌ El error que te deja afuera</div><div id="error"></div></div>
+      <div class="bloq" id="bloq">
+        <div class="card modelo"><div class="k">✅ Respuesta modelo</div><div id="modelo"></div></div>
+        <div class="tapa"><button id="desbloquear">🔓 Seguime y desbloqueá todas</button><small>Las 5 respuestas modelo, gratis</small></div>
+      </div>
+      <h3 style="margin-top:6px">¿Cómo te salió?</h3>
+      <div class="auto" id="auto">
+        <button data-v="0"><b>😬</b>Mal</button>
+        <button data-v="1"><b>🙂</b>Más o menos</button>
+        <button data-v="2"><b>💪</b>Bien</button>
+      </div>
+      <button class="btn" id="siguiente" disabled>Siguiente pregunta →</button>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section id="resultado" class="oculto">
+    <div class="res-emoji" id="r-emoji"></div>
+    <div class="res-nombre anton" id="r-nombre"></div>
+    <p class="res-nota">Tu nota: <b id="r-nota"></b> / 10</p>
+    <div class="card" id="r-frase"></div>
+    <div class="card det" id="r-det"></div>
+    <div class="card" id="r-practica"></div>
+    <button class="btn" id="compartir">📲 Subilo a tus historias</button>
+    <button class="btn sec" id="amigo">👀 Mandáselo a alguien que busca laburo</button>
+    <button class="btn sec" id="seguir">➕ Seguí a @agustinviglianchino</button>
+    <button class="btn sec" id="guias">📚 Guías gratis para postularte</button>
+    <button class="btn sec" id="otra">🔁 Probar con otro puesto</button>
+    <p class="aviso" id="msg"></p>
+    <div class="pasos oculto" id="pasos">
+      <b>📲 Para tu historia:</b>
+      <ol>
+        <li>Elegí <b>Instagram → Tu historia</b>.</li>
+        <li>Sumá el sticker <b>@ Mención</b> con <b>@agustinviglianchino</b> en el recuadro punteado. <b>¡Te reposteo! 🔁</b></li>
+        <li>Sumá el sticker 🔗 <b>Enlace</b> con el link del simulador, para que tus amigos lo prueben.</li>
+      </ol>
+      <div class="fila"><button id="copiar-arroba">📋 Copiar @</button><button id="copiar-link">📋 Copiar link</button></div>
+    </div>
+  </section>
+
+  <div class="pie">Hecho por <a href="https://instagram.com/agustinviglianchino" target="_blank" rel="noopener">@agustinviglianchino</a> · Es una práctica, no una evaluación profesional.</div>
+</div>
+
+<script>
+const URL_SIM = "https://agustinviglianchino.github.io/guias/entrevista/";
+const URL_GUIAS = "https://agustinviglianchino.github.io/guias/#guias";
+const IG = "https://instagram.com/agustinviglianchino";
+const SEG = 60;
+
+const PUESTOS = {
+  adm: { e: "🗂️", n: "Administrativo" },
+  ven: { e: "🛍️", n: "Ventas" },
+  ate: { e: "🎧", n: "Atención al cliente" },
+  pri: { e: "🌱", n: "Primer empleo" },
+};
+
+// Cada pregunta: texto (por puesto si cambia), qué buscan, error típico y respuesta modelo por puesto.
+const PREGUNTAS = [
+  {
+    p: "Contame un poco de vos.",
+    busca: "Que en un minuto conectes tu experiencia con <b>este</b> puesto. No quieren tu biografía: quieren saber por qué encajás.",
+    error: "Arrancar por dónde naciste o recitar todo el CV de memoria. A los 30 segundos ya dejaron de escuchar.",
+    modelo: {
+      adm: "Hoy trabajo en administración en una distribuidora: llevo facturación, cobranzas y conciliaciones. Antes estuve dos años en atención al público, y eso me dio trato con clientes. Busco un lugar donde pueda crecer en el área contable.",
+      ven: "Hace tres años que vendo: empecé en un local y hoy atiendo clientes de empresa. Lo que más me gusta es cerrar ventas difíciles. Busco un equipo con objetivos claros donde pueda vender más.",
+      ate: "Trabajo atendiendo clientes por teléfono y WhatsApp en un servicio técnico. Resuelvo reclamos todos los días y aprendí a calmar a la gente enojada. Quiero seguir creciendo en atención al cliente.",
+      pri: "Terminé el secundario y estoy estudiando administración. Mientras, ayudé en el negocio de mi familia con la caja y los pedidos. Busco mi primer trabajo formal para aprender y aportar.",
+    },
+  },
+  {
+    p: "¿Por qué querés trabajar acá?",
+    busca: "Ver si investigaste la empresa o si mandaste el CV a cualquier lado.",
+    error: "«Porque necesito trabajo» o «me queda cerca». Es verdad, pero te deja igual que todos.",
+    modelo: {
+      adm: "Vi que están creciendo y abriendo sucursales. Me interesa estar en un lugar que se ordena para crecer, porque en administración es donde más se aprende.",
+      ven: "Vi sus productos y sus reseñas: la gente vuelve a comprar. Prefiero vender algo en lo que creo, porque así vendo mejor.",
+      ate: "Leí lo que dicen sus clientes y valoran que respondan rápido. Quiero trabajar donde la atención importa de verdad.",
+      pri: "Me gusta lo que hacen y vi que dan lugar a gente joven para aprender. Para mi primer trabajo busco eso: un lugar donde me enseñen bien.",
+    },
+  },
+  {
+    p: "¿Por qué te querés ir de tu trabajo actual?",
+    pri: "¿Por qué deberíamos elegirte si no tenés experiencia?",
+    busca: "Ver si hablás mal de otros. Si criticás a tu jefe actual, piensan que mañana vas a hablar mal de ellos.",
+    error: "Quejarte del jefe, de los compañeros o del sueldo. Aunque tengas razón.",
+    modelo: {
+      adm: "Aprendí mucho, pero ya no tengo dónde crecer. Busco un desafío más grande.",
+      ven: "Me fue bien, pero llegué a mi techo ahí. Quiero un lugar donde vender más tenga premio.",
+      ate: "Estoy agradecido, pero quiero dar un paso más y aprender cosas nuevas.",
+      pri: "Porque tengo ganas, aprendo rápido y soy responsable: en el negocio de mi familia nunca falté. Lo que no sé, lo aprendo.",
+    },
+  },
+  {
+    p: "¿Cuál es tu mayor defecto?",
+    busca: "Ver si te conocés y si hacés algo para mejorar. El defecto importa menos que lo que hacés con él.",
+    error: "«Soy perfeccionista» o «trabajo demasiado». Lo dicen todos y suena armado.",
+    modelo: {
+      adm: "Me cuesta delegar: quiero revisar todo yo. Ahora me anoto qué puede hacer otro y lo reviso al final, no en el medio.",
+      ven: "A veces me apuro a cerrar y no escucho del todo al cliente. Ahora hago dos preguntas más antes de ofrecer algo.",
+      ate: "Me cuesta decir que no y prometo de más. Aprendí a decir «lo consulto y te confirmo hoy».",
+      pri: "Me pongo nervioso cuando hablo en público. Por eso me anoté para exponer en la facultad: practicando, mejora.",
+    },
+  },
+  {
+    p: "¿Tenés alguna pregunta para nosotros?",
+    busca: "Ver si de verdad te interesa el puesto. Es tu última chance de dejar una buena impresión.",
+    error: "«No, está todo claro», o preguntar solo por vacaciones y francos.",
+    modelo: {
+      adm: "Sí: ¿cómo sería un día normal en el puesto? ¿Y qué tendría que lograr en los primeros tres meses para que digan que fue una buena elección?",
+      ven: "Sí: ¿cómo se miden los objetivos? ¿Y qué hace distinto el mejor vendedor del equipo?",
+      ate: "Sí: ¿cuáles son los reclamos más comunes? ¿Y cómo saben si un cliente quedó conforme?",
+      pri: "Sí: ¿cómo es la capacitación al entrar? ¿Y qué esperan de alguien nuevo en el primer mes?",
+    },
+  },
+];
+
+const $ = (id) => document.getElementById(id);
+let puesto = null, i = 0, notas = [], abierto = false, timer = null, quedan = SEG, total = 0;
+const contar = (path) => { try { window.goatcounter && window.goatcounter.count({ path, event: true }); } catch (e) {} };
+function mostrar(sec) { ["inicio", "pregunta", "resultado"].forEach((s) => $(s).classList.toggle("oculto", s !== sec)); window.scrollTo(0, 0); }
+
+// Puestos
+$("puestos").innerHTML = Object.entries(PUESTOS).map(([k, v]) => `<button data-k="${k}"><b>${v.e}</b>${v.n}</button>`).join("");
+$("puestos").querySelectorAll("button").forEach((b) => b.onclick = () => {
+  puesto = b.dataset.k;
+  $("puestos").querySelectorAll("button").forEach((x) => x.classList.toggle("sel", x === b));
+  $("empezar").disabled = false;
+});
+
+function texto(q) { return (puesto === "pri" && q.pri) ? q.pri : q.p; }
+
+function reloj() {
+  clearInterval(timer); quedan = SEG; pintar();
+  timer = setInterval(() => { quedan--; pintar(); if (quedan <= 0) terminar(); }, 1000);
+}
+function pintar() {
+  $("seg").textContent = Math.max(0, quedan);
+  $("arco").setAttribute("stroke-dashoffset", (477.5 * (1 - quedan / SEG)).toFixed(1));
+  $("arco").setAttribute("stroke", quedan <= 10 ? "#FF5C5C" : "#FFC93C");
+  $("reloj").classList.toggle("poco", quedan <= 10);
+}
+function terminar() {
+  clearInterval(timer);
+  const q = PREGUNTAS[i];
+  $("busca").innerHTML = q.busca; $("error").textContent = q.error;
+  $("modelo").innerHTML = `<q>${q.modelo[puesto]}</q>`;
+  $("bloq").classList.toggle("abierto", abierto || i === 0);
+  $("fase-reloj").classList.add("oculto"); $("fase-ver").classList.remove("oculto");
+  $("auto").querySelectorAll("button").forEach((b) => b.classList.toggle("sel", notas[i] === +b.dataset.v));
+  $("siguiente").disabled = notas[i] === undefined;
+}
+
+function pregunta() {
+  const q = PREGUNTAS[i];
+  $("num").textContent = `Pregunta ${i + 1} de ${PREGUNTAS.length} · ${PUESTOS[puesto].e} ${PUESTOS[puesto].n}`;
+  $("prog").style.width = `${(i / PREGUNTAS.length) * 100}%`;
+  $("preg").textContent = texto(q);
+  $("siguiente").textContent = i === PREGUNTAS.length - 1 ? "Ver mi resultado 🎯" : "Siguiente pregunta →";
+  $("fase-reloj").classList.remove("oculto"); $("fase-ver").classList.add("oculto");
+  reloj();
+}
+
+$("listo").onclick = terminar;
+$("auto").querySelectorAll("button").forEach((b) => b.onclick = () => {
+  notas[i] = +b.dataset.v;
+  $("auto").querySelectorAll("button").forEach((x) => x.classList.toggle("sel", x === b));
+  $("siguiente").disabled = false;
+});
+$("siguiente").onclick = () => { if (notas[i] === undefined) return; i++; i < PREGUNTAS.length ? (pregunta(), window.scrollTo(0, 0)) : resultado(); };
+
+const NIVELES = [
+  { min: 8, e: "🎯", n: "Aprobaste", f: "Respondés como alguien que ya se preparó. Ahora a postularte: estás listo." },
+  { min: 5, e: "📈", n: "Te falta poco", f: "Vas bien, pero hay preguntas donde todavía dudás. Practicá esas en voz alta dos veces más y estás." },
+  { min: 0, e: "🚪", n: "Hoy te dejaban afuera", f: "Tranquilo: a casi nadie le sale de entrada. Practicar en voz alta es justo lo que te va a hacer pasar la próxima." },
+];
+const CARAS = ["😬", "🙂", "💪"];
+
+function resultado() {
+  clearInterval(timer);
+  total = notas.reduce((a, b) => a + b, 0);
+  const nv = NIVELES.find((n) => total >= n.min);
+  $("r-emoji").textContent = nv.e; $("r-nombre").textContent = nv.n; $("r-nota").textContent = total;
+  $("r-frase").textContent = nv.f;
+  $("r-det").innerHTML = PREGUNTAS.map((q, k) => `<div><span>${CARAS[notas[k]]}</span><span class="l">${texto(q)}</span></div>`).join("");
+  const flojas = PREGUNTAS.filter((q, k) => notas[k] === 0).map((q) => `«${texto(q)}»`);
+  $("r-practica").innerHTML = flojas.length
+    ? `<b style="color:var(--ama)">🏋️ Practicá estas:</b> ${flojas.join(", ")}. Repetí la respuesta modelo en voz alta, con tus palabras.`
+    : `<b style="color:var(--ama)">🏋️ Próximo paso:</b> grabate con el celu respondiendo y mirate. Vas a ver cosas que no notás.`;
+  $("pasos").classList.add("oculto"); $("msg").textContent = "";
+  mostrar("resultado");
+  contar(`resultado-${total}`);
+}
+
+$("empezar").onclick = () => { if (!puesto) return; i = 0; notas = []; mostrar("pregunta"); pregunta(); contar(`empezo-${puesto}`); };
+$("otra").onclick = () => { clearInterval(timer); puesto = null; $("empezar").disabled = true; $("puestos").querySelectorAll("button").forEach((x) => x.classList.remove("sel")); mostrar("inicio"); };
+$("seguir").onclick = () => { contar("seguir"); window.open(IG, "_blank"); };
+$("guias").onclick = () => { contar("ir-guias"); window.open(URL_GUIAS, "_blank"); };
+$("desbloquear").onclick = () => { contar("seguir-desbloquear"); abierto = true; window.open(IG, "_blank"); setTimeout(() => $("bloq").classList.add("abierto"), 800); };
+
+const copiar = async (t, ok) => { try { await navigator.clipboard.writeText(t); $("msg").textContent = ok; } catch (e) { $("msg").textContent = t; } };
+$("copiar-arroba").onclick = () => copiar("@agustinviglianchino", "✅ Copiado: pegalo en el sticker de mención");
+$("copiar-link").onclick = () => copiar(URL_SIM, "✅ Link copiado: pegalo en el sticker de enlace");
+$("amigo").onclick = async () => {
+  contar("compartir-link");
+  const data = { title: "¿Pasarías esta entrevista?", text: `Saqué ${total}/10 en el simulador de entrevista 🎤 ¿Vos la pasás? (es de @agustinviglianchino):`, url: URL_SIM };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(`${data.text} ${URL_SIM}`); $("msg").textContent = "✅ Link copiado: mandáselo."; } catch (e) { $("msg").textContent = URL_SIM; }
+};
+
+function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+function fit(x, s, cx, cy, max, size, fam) { let z = size; do { x.font = `${fam === "Inter" ? "900 " : ""}${z}px ${fam}`; z -= 4; } while (x.measureText(s).width > max && z > 30); x.fillText(s, cx, cy); }
+function wrap(x, s, cx, y, max, lh) { const ws = s.split(" "); let l = ""; for (const w of ws) { const t = l ? l + " " + w : w; if (x.measureText(t).width > max && l) { x.fillText(l, cx, y); y += lh; l = w; } else l = t; } if (l) x.fillText(l, cx, y); }
+
+async function tarjeta() {
+  try { await Promise.all([document.fonts.load("120px Anton"), document.fonts.load("900 60px Inter"), document.fonts.load("700 40px Inter")]); } catch (e) {}
+  const nv = NIVELES.find((n) => total >= n.min);
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
+  const x = c.getContext("2d");
+  const g = x.createRadialGradient(540, 600, 50, 540, 700, 1200); g.addColorStop(0, "#343c8c"); g.addColorStop(1, "#14183a");
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  x.save(); x.translate(540, 720); x.fillStyle = "rgba(255,255,255,.04)";
+  for (let k = 0; k < 18; k++) { x.rotate(Math.PI / 9); x.beginPath(); x.moveTo(0, 0); x.lineTo(1400, -110); x.lineTo(1400, 110); x.closePath(); x.fill(); }
+  x.restore();
+  x.textAlign = "center";
+  x.fillStyle = "#FF7A2F"; roundRect(x, 260, 250, 560, 80, 18); x.fill();
+  x.fillStyle = "#fff"; x.font = "900 40px Inter"; x.fillText("🎤 ENTREVISTA SIMULADA", 540, 305);
+  x.font = "64px Anton"; x.fillText(`${PUESTOS[puesto].e} ${PUESTOS[puesto].n.toUpperCase()}`, 540, 440);
+  x.font = "260px serif"; x.fillText(nv.e, 540, 730);
+  x.fillStyle = "#FFC93C"; fit(x, nv.n.toUpperCase(), 540, 930, 960, 140, "Anton");
+  x.fillStyle = "#fff"; x.font = "110px Anton"; x.fillText(`${total}/10`, 540, 1080);
+  // caritas por pregunta
+  x.font = "84px serif"; notas.forEach((n, k) => x.fillText(CARAS[n], 540 + (k - 2) * 130, 1230));
+  x.fillStyle = "#fff"; x.font = "700 44px Inter"; x.fillText("5 preguntas · 60 segundos cada una", 540, 1330);
+  x.setLineDash([18, 14]); x.lineWidth = 6; x.strokeStyle = "#FFC93C"; roundRect(x, 140, 1450, 800, 150, 30); x.stroke(); x.setLineDash([]);
+  x.fillStyle = "#FFC93C"; fit(x, "📍 Etiquetá acá a @agustinviglianchino", 540, 1542, 720, 44, "Inter");
+  x.fillStyle = "#fff"; x.font = "800 46px Inter"; x.fillText("¿Vos la pasás? Probalo 👉", 540, 1700);
+  return await new Promise((r) => c.toBlob(r, "image/png"));
+}
+
+$("compartir").onclick = async () => {
+  contar("compartir-historia");
+  $("pasos").classList.remove("oculto");
+  $("msg").textContent = "Armando tu tarjeta…";
+  const blob = await tarjeta();
+  const file = new File([blob], `entrevista-${total}.png`, { type: "image/png" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); $("msg").textContent = ""; return; }
+  } catch (e) { $("msg").textContent = ""; return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+  $("msg").textContent = "✅ Imagen guardada: subila a tu historia 👇";
+};
+</script>
+<script data-goatcounter="https://agustinguias.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
