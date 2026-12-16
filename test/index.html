@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>¿Qué tipo de empleado sos? · Test gratis</title>
+<meta name="description" content="8 preguntas de laburo y te digo qué tipo de empleado sos. Gratis, en 1 minuto. Por @agustinviglianchino">
+<meta property="og:title" content="¿Qué tipo de empleado sos? 👀">
+<meta property="og:description" content="8 preguntas y te digo cuál sos. Después arrobá a tu compañero.">
+<meta property="og:image" content="https://agustinviglianchino.github.io/guias/test/og.jpg">
+<meta name="theme-color" content="#14183a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --noche:#14183a; --noche2:#232a5e; --ama:#FFC93C; --nar:#FF7A2F; --txt:#fff; --gris:#b9bde0; }
+  * { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  html,body { margin:0; background:var(--noche); color:var(--txt); font-family:Inter,system-ui,sans-serif; }
+  body { min-height:100vh; background:radial-gradient(circle at 50% 0%, #2f3780 0, var(--noche) 60%); }
+  .app { max-width:480px; margin:0 auto; padding:24px 18px 40px; min-height:100vh; display:flex; flex-direction:column; }
+  .anton { font-family:Anton,Impact,sans-serif; text-transform:uppercase; letter-spacing:.5px; }
+  .chip { display:inline-block; background:var(--nar); font-weight:900; padding:6px 14px; border-radius:10px; font-size:14px; }
+  h1 { font-size:54px; line-height:.95; margin:18px 0 10px; }
+  h1 span, .hl { color:var(--ama); }
+  p.sub { color:var(--gris); font-size:18px; line-height:1.4; margin:0 0 18px; }
+  .tipos { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:10px 0 24px; }
+  .tipos div { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:14px 10px; text-align:center; font-weight:800; font-size:15px; }
+  .tipos b { display:block; font-size:34px; margin-bottom:4px; }
+  button { font-family:inherit; cursor:pointer; border:0; }
+  .btn { width:100%; background:var(--ama); color:#111; font-weight:900; font-size:20px; padding:18px; border-radius:18px; box-shadow:0 6px 0 #c99a1a; }
+  .btn:active { transform:translateY(3px); box-shadow:0 3px 0 #c99a1a; }
+  .btn.sec { background:rgba(255,255,255,.1); color:#fff; box-shadow:none; border:1px solid rgba(255,255,255,.2); font-size:17px; padding:15px; }
+  .btn + .btn { margin-top:12px; }
+  .pie { margin-top:auto; padding-top:22px; text-align:center; color:var(--gris); font-size:14px; }
+  .pie a { color:var(--ama); font-weight:800; text-decoration:none; }
+  .barra { height:8px; background:rgba(255,255,255,.12); border-radius:4px; overflow:hidden; margin:6px 0 22px; }
+  .barra i { display:block; height:100%; background:var(--ama); border-radius:4px; transition:width .3s; }
+  .num { color:var(--gris); font-weight:800; font-size:15px; }
+  .preg { font-size:30px; font-weight:900; line-height:1.15; margin:0 0 22px; }
+  .op { display:block; width:100%; text-align:left; background:rgba(255,255,255,.07); border:2px solid rgba(255,255,255,.14); color:#fff; border-radius:18px; padding:17px 18px; font-size:18px; font-weight:700; line-height:1.3; margin-bottom:12px; transition:background .15s, transform .15s; }
+  .op:active { transform:scale(.98); }
+  .res-emoji { font-size:96px; text-align:center; margin-top:6px; animation:pop .5s ease-out; }
+  @keyframes pop { 0% { transform:scale(.2) rotate(-20deg); } 70% { transform:scale(1.15); } 100% { transform:scale(1); } }
+  .res-nombre { text-align:center; font-size:46px; line-height:1; margin:6px 0 4px; color:var(--ama); }
+  .res-frase { text-align:center; font-size:19px; font-weight:700; margin:0 0 18px; line-height:1.35; }
+  .card { background:rgba(255,255,255,.07); border:1px solid rgba(255,255,255,.12); border-radius:18px; padding:16px 18px; margin-bottom:12px; font-size:16px; line-height:1.4; }
+  .card b { color:var(--ama); }
+  .mix div { display:flex; align-items:center; gap:10px; font-size:15px; font-weight:800; margin:8px 0; }
+  .mix span.l { width:150px; flex:none; }
+  .mix .b { flex:1; height:12px; background:rgba(255,255,255,.12); border-radius:6px; overflow:hidden; }
+  .mix .b i { display:block; height:100%; background:var(--nar); }
+  .mix .p { width:44px; text-align:right; }
+  .op.sel { background:var(--ama); color:#111; border-color:var(--ama); }
+  .op.sel::after { content:" ✓"; font-weight:900; }
+  .nav { display:flex; gap:10px; margin-top:8px; }
+  .nav .btn { margin:0 !important; }
+  .nav .atras { flex:0 0 34%; }
+  .btn:disabled { opacity:.35; box-shadow:none; }
+  .bloq { position:relative; min-height:120px; }
+  .bloq .tapa { position:absolute; left:0; right:0; bottom:0; top:44px; border-radius:18px; background:rgba(20,24,58,.55); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; }
+  .bloq .tapa button { background:var(--nar); color:#fff; font-weight:900; font-size:17px; padding:12px 18px; border-radius:14px; }
+  .bloq.abierto .tapa { display:none; }
+  .pasos { background:#fff; color:#111; border-radius:20px; padding:18px; margin-top:14px; font-size:16px; line-height:1.4; }
+  .pasos ol { margin:8px 0 12px 20px; padding:0; }
+  .pasos li { margin-bottom:6px; }
+  .pasos .fila { display:flex; gap:8px; }
+  .pasos .fila button { flex:1; background:#111; color:#FFC93C; font-weight:900; font-size:15px; padding:12px 8px; border-radius:12px; }
+  .oculto { display:none !important; }
+  .aviso { text-align:center; color:var(--gris); font-size:13px; margin-top:10px; }
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- INICIO -->
+  <section id="inicio">
+    <span class="chip">💼 TEST DE 1 MINUTO</span>
+    <h1 class="anton">¿Qué tipo de<br><span>empleado</span> sos?</h1>
+    <p class="sub">8 situaciones de laburo. Respondé lo que harías de verdad (no lo que quedaría bien 😏).</p>
+    <div class="tipos">
+      <div><b>🔥</b>El que resuelve</div>
+      <div><b>👻</b>El invisible</div>
+      <div><b>🧉</b>El zen</div>
+      <div><b>🚀</b>El futuro jefe</div>
+    </div>
+    <button class="btn" id="empezar">Empezar el test 👉</button>
+    <p class="aviso">Gratis · sin registrarte · no guardamos tus respuestas</p>
+  </section>
+
+  <!-- PREGUNTAS -->
+  <section id="preguntas" class="oculto">
+    <div class="num" id="num">Pregunta 1 de 8</div>
+    <div class="barra"><i id="progreso" style="width:0%"></i></div>
+    <p class="preg" id="preg"></p>
+    <div id="ops"></div>
+    <div class="nav">
+      <button class="btn sec atras" id="atras">← Atrás</button>
+      <button class="btn" id="siguiente" disabled>Siguiente →</button>
+    </div>
+  </section>
+
+  <!-- RESULTADO -->
+  <section id="resultado" class="oculto">
+    <div class="num" style="text-align:center">Sos…</div>
+    <div class="res-emoji" id="r-emoji"></div>
+    <div class="res-nombre anton" id="r-nombre"></div>
+    <p class="res-frase" id="r-frase"></p>
+    <div class="card">💪 <b>Tu superpoder:</b> <span id="r-poder"></span></div>
+    <div class="card">⚠️ <b>Ojo con:</b> <span id="r-ojo"></span></div>
+    <div class="card bloq" id="bloq">🎯 <b>Para crecer:</b> <span id="r-consejo"></span><div class="tapa"><button id="desbloquear">🔓 Seguime y desbloquealo</button></div></div>
+    <div class="card mix" id="r-mix"><b>Tu mezcla</b></div>
+    <button class="btn" id="compartir">📲 Subilo a tus historias</button>
+    <button class="btn sec" id="companero">👀 Mandáselo a un compañero</button>
+    <button class="btn sec" id="seguir">➕ Seguí a @agustinviglianchino</button>
+    <button class="btn sec" id="otra">🔁 Hacerlo de nuevo</button>
+    <p class="aviso" id="msg"></p>
+    <div class="pasos oculto" id="pasos">
+      <b>📲 Para tu historia:</b>
+      <ol>
+        <li>Elegí <b>Instagram → Tu historia</b>.</li>
+        <li>Tocá el ícono de stickers y elegí <b>@ Mención</b>: poné <b>@agustinviglianchino</b> en el recuadro punteado. <b>¡Te reposteo!</b> 🔁</li>
+        <li>Sumá el sticker <b>🔗 Enlace</b> con el link del test, y arrobá al compañero que es igual a vos 👀</li>
+      </ol>
+      <div class="fila"><button id="copiar-arroba">📋 Copiar @</button><button id="copiar-link">📋 Copiar link</button></div>
+    </div>
+  </section>
+
+  <div class="pie">Hecho por <a href="https://instagram.com/agustinviglianchino" target="_blank" rel="noopener">@agustinviglianchino</a> · Es un test para divertirse, no un estudio psicológico.</div>
+</div>
+
+<script>
+const URL_TEST = "https://agustinviglianchino.github.io/guias/test/";
+const IG = "https://instagram.com/agustinviglianchino";
+
+const TIPOS = {
+  A: { e: "🔥", n: "El que resuelve", f: "Llega un problema y vos ya estás buscando la solución.", poder: "cuando algo se rompe, todos te llaman a vos.", ojo: "te terminan cargando con todo, porque sabés que lo sacás.", consejo: "antes de decir que sí, preguntá: «¿qué dejo para hacer esto?»." },
+  B: { e: "👻", n: "El invisible", f: "Hacés un montón… y nadie se entera.", poder: "sos confiable, prolijo y nunca fallás.", ojo: "el ascenso se lo lleva el que se muestra, no el que más hace.", consejo: "cada viernes, mandale a tu jefe 3 líneas con lo que terminaste." },
+  C: { e: "🧉", n: "El zen", f: "Se prende fuego la oficina y vos seguís con el mate.", poder: "tu calma ordena al equipo cuando todos se desesperan.", ojo: "pueden creer que no te importa, aunque sí te importe.", consejo: "proponé una mejora por semana: que vean tu cabeza, no solo tu calma." },
+  D: { e: "🚀", n: "El futuro jefe", f: "Pensás en el equipo, proponés y te hacés cargo.", poder: "la gente te sigue sin que se lo pidas.", ojo: "querer hacer todo vos: un jefe que no delega se quema.", consejo: "empezá a delegar una tarea por semana y enseñá cómo se hace." },
+};
+
+const PREGUNTAS = [
+  { p: "Son las 17:55 y entra un mail URGENTE. ¿Qué hacés?", o: { A: "Lo resuelvo ya, aunque me quede un rato más.", B: "Lo hago y no le cuento a nadie.", C: "Mañana a primera hora lo veo con calma.", D: "Veo quién del equipo puede y lo organizo." } },
+  { p: "En la reunión, tu jefe pide ideas.", o: { A: "Tiro una solución concreta en el momento.", B: "Tengo una buena… pero me la guardo.", C: "Escucho. Si me preguntan, opino.", D: "Propongo una y me ofrezco a llevarla adelante." } },
+  { p: "Un compañero está tapado de laburo.", o: { A: "Le saco una parte sin que me lo pida.", B: "Lo ayudo en silencio, sin que nadie se entere.", C: "Le digo que respire y le cebo un mate.", D: "Hablo con el jefe para repartir mejor las tareas." } },
+  { p: "Se cae el sistema toda la mañana.", o: { A: "Ya estoy llamando a sistemas.", B: "Sigo con lo que puedo hacer a mano.", C: "Aprovecho para ordenar el escritorio.", D: "Armo un plan B para que el equipo no se frene." } },
+  { p: "Te felicitan delante de todos por un logro.", o: { A: "«Nada, había que sacarlo.»", B: "Me pongo colorado y cambio de tema.", C: "«Gracias. ¿Alguien quiere café?»", D: "«Fue mérito de todo el equipo.»" } },
+  { p: "¿Qué te saca de quicio en el laburo?", o: { A: "Que las cosas no avancen.", B: "Que otro se lleve el crédito de lo que hice yo.", C: "El estrés que no hace falta.", D: "Las reuniones que no deciden nada." } },
+  { p: "Te piden algo que no es tu tarea.", o: { A: "Lo hago igual, así sale.", B: "Lo hago y no digo nada.", C: "«¿Es urgente o lo vemos después?»", D: "Lo acepto y aviso qué cambia en mis prioridades." } },
+  { p: "En 5 años te ves…", o: { A: "Siendo el que todos llaman cuando hay un problema.", B: "Haciendo lo mío, bien y tranquilo.", C: "Con un laburo que me deje vivir.", D: "Liderando un equipo." } },
+];
+
+const $ = (id) => document.getElementById(id);
+let i = 0, puntos = { A: 0, B: 0, C: 0, D: 0 }, ganador = "A", resp = [], orden = [];
+const contar = (path) => { try { window.goatcounter && window.goatcounter.count({ path, event: true }); } catch (e) {} };
+
+function mezclar(arr) { const a = arr.slice(); for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; }
+
+function mostrar(sec) { ["inicio", "preguntas", "resultado"].forEach((s) => $(s).classList.toggle("oculto", s !== sec)); window.scrollTo(0, 0); }
+
+function pregunta() {
+  const q = PREGUNTAS[i];
+  $("num").textContent = `Pregunta ${i + 1} de ${PREGUNTAS.length}`;
+  $("progreso").style.width = `${(i / PREGUNTAS.length) * 100}%`;
+  $("preg").textContent = q.p;
+  if (!orden[i]) orden[i] = mezclar(Object.keys(q.o)); // el orden no cambia si volvés atrás
+  const ops = $("ops"); ops.innerHTML = "";
+  orden[i].forEach((k) => {
+    const b = document.createElement("button");
+    b.className = "op" + (resp[i] === k ? " sel" : ""); b.textContent = q.o[k];
+    b.onclick = () => { resp[i] = k; ops.querySelectorAll(".op").forEach((x) => x.classList.remove("sel")); b.classList.add("sel"); $("siguiente").disabled = false; };
+    ops.appendChild(b);
+  });
+  $("siguiente").disabled = !resp[i];
+  $("siguiente").textContent = i === PREGUNTAS.length - 1 ? "Ver mi resultado 🎉" : "Siguiente →";
+  $("atras").style.visibility = i === 0 ? "hidden" : "visible";
+}
+
+function resultado() {
+  puntos = { A: 0, B: 0, C: 0, D: 0 }; resp.forEach((k) => puntos[k]++);
+  const orden = Object.keys(puntos).sort((a, b) => puntos[b] - puntos[a] || "DACB".indexOf(a) - "DACB".indexOf(b));
+  ganador = orden[0];
+  const t = TIPOS[ganador];
+  $("r-emoji").textContent = t.e; $("r-nombre").textContent = t.n; $("r-frase").textContent = t.f;
+  $("r-poder").textContent = t.poder; $("r-ojo").textContent = t.ojo; $("r-consejo").textContent = t.consejo;
+  const mix = $("r-mix"); mix.innerHTML = "<b>Tu mezcla</b>";
+  orden.forEach((k) => {
+    const p = Math.round((puntos[k] / PREGUNTAS.length) * 100);
+    const d = document.createElement("div");
+    d.innerHTML = `<span class="l"></span><span class="b"><i style="width:${p}%"></i></span><span class="p">${p}%</span>`;
+    d.querySelector(".l").textContent = `${TIPOS[k].e} ${TIPOS[k].n}`;
+    mix.appendChild(d);
+  });
+  $("bloq").classList.remove("abierto"); $("pasos").classList.add("oculto"); $("msg").textContent = "";
+  mostrar("resultado");
+  contar("resultado-" + ganador);
+}
+
+/** Tarjeta 1080×1920 para historias. */
+async function tarjeta() {
+  try { await Promise.all([document.fonts.load("120px Anton"), document.fonts.load("900 60px Inter"), document.fonts.load("700 40px Inter")]); } catch (e) {}
+  const t = TIPOS[ganador];
+  const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
+  const x = c.getContext("2d");
+  const g = x.createRadialGradient(540, 600, 50, 540, 700, 1200); g.addColorStop(0, "#343c8c"); g.addColorStop(1, "#14183a");
+  x.fillStyle = g; x.fillRect(0, 0, 1080, 1920);
+  x.save(); x.translate(540, 760); x.fillStyle = "rgba(255,255,255,.04)";
+  for (let k = 0; k < 18; k++) { x.rotate(Math.PI / 9); x.beginPath(); x.moveTo(0, 0); x.lineTo(1400, -110); x.lineTo(1400, 110); x.closePath(); x.fill(); }
+  x.restore();
+  x.textAlign = "center";
+  x.fillStyle = "#FF7A2F"; roundRect(x, 300, 250, 480, 80, 18); x.fill();
+  x.fillStyle = "#fff"; x.font = "900 40px Inter"; x.fillText("💼 TIPO DE EMPLEADO", 540, 305);
+  x.fillStyle = "#fff"; x.font = "64px Anton"; x.fillText("SOY…", 540, 450);
+  x.font = "300px serif"; x.fillText(t.e, 540, 820);
+  x.fillStyle = "#FFC93C"; x.font = "150px Anton"; fit(x, t.n.toUpperCase(), 540, 1010, 960, 150, "Anton");
+  x.fillStyle = "#fff"; x.font = "700 50px Inter"; wrap(x, t.f, 540, 1110, 900, 64);
+  // mezcla
+  const orden = Object.keys(puntos).sort((a, b) => puntos[b] - puntos[a]);
+  let y = 1290;
+  orden.forEach((k) => {
+    const p = puntos[k] / PREGUNTAS.length;
+    x.textAlign = "left"; x.fillStyle = "#fff"; x.font = "700 40px Inter"; x.fillText(`${TIPOS[k].e} ${TIPOS[k].n}`, 120, y);
+    x.fillStyle = "rgba(255,255,255,.15)"; roundRect(x, 620, y - 30, 280, 30, 15); x.fill();
+    x.fillStyle = k === ganador ? "#FFC93C" : "#FF7A2F"; roundRect(x, 620, y - 30, Math.max(30, 280 * p), 30, 15); x.fill();
+    x.textAlign = "right"; x.fillStyle = "#fff"; x.fillText(`${Math.round(p * 100)}%`, 990, y); y += 62;
+  });
+  x.textAlign = "center";
+  x.setLineDash([18, 14]); x.lineWidth = 6; x.strokeStyle = "#FFC93C"; roundRect(x, 140, 1530, 800, 150, 30); x.stroke(); x.setLineDash([]);
+  x.fillStyle = "#FFC93C"; fit(x, "📍 Etiquetá acá a @agustinviglianchino", 540, 1622, 720, 44, "Inter"); 
+  x.fillStyle = "#fff"; x.font = "800 42px Inter"; x.fillText("…y te reposteo 🔁   ¿Y vos? Hacé el test 👉", 540, 1760);
+  return await new Promise((r) => c.toBlob(r, "image/png"));
+}
+function roundRect(x, a, b, w, h, r) { x.beginPath(); x.moveTo(a + r, b); x.arcTo(a + w, b, a + w, b + h, r); x.arcTo(a + w, b + h, a, b + h, r); x.arcTo(a, b + h, a, b, r); x.arcTo(a, b, a + w, b, r); x.closePath(); }
+function fit(x, s, cx, cy, max, size, fam) { let z = size; do { x.font = `${fam === "Inter" ? "900 " : ""}${z}px ${fam}`; z -= 4; } while (x.measureText(s).width > max && z > 40); x.fillText(s, cx, cy); }
+function wrap(x, s, cx, y, max, lh) { const ws = s.split(" "); let l = ""; for (const w of ws) { const t = l ? l + " " + w : w; if (x.measureText(t).width > max && l) { x.fillText(l, cx, y); y += lh; l = w; } else l = t; } if (l) x.fillText(l, cx, y); }
+
+$("empezar").onclick = () => { i = 0; resp = []; orden = []; mostrar("preguntas"); pregunta(); contar("empezo"); };
+$("siguiente").onclick = () => { if (!resp[i]) return; i++; i < PREGUNTAS.length ? (pregunta(), window.scrollTo(0, 0)) : resultado(); };
+$("atras").onclick = () => { if (i > 0) { i--; pregunta(); window.scrollTo(0, 0); } };
+$("otra").onclick = () => $("empezar").onclick();
+$("seguir").onclick = () => { contar("seguir"); window.open(IG, "_blank"); };
+$("desbloquear").onclick = () => { contar("seguir-desbloquear"); window.open(IG, "_blank"); setTimeout(() => $("bloq").classList.add("abierto"), 800); };
+const copiar = async (t, ok) => { try { await navigator.clipboard.writeText(t); $("msg").textContent = ok; } catch (e) { $("msg").textContent = t; } };
+$("copiar-arroba").onclick = () => copiar("@agustinviglianchino", "✅ Copiado: pegalo en el sticker de mención");
+$("copiar-link").onclick = () => copiar(URL_TEST, "✅ Link copiado: pegalo en el sticker de enlace");
+$("companero").onclick = async () => {
+  contar("compartir-link");
+  const data = { title: "¿Qué tipo de empleado sos?", text: `Me salió ${TIPOS[ganador].e} ${TIPOS[ganador].n} 😂 ¿Vos cuál sos? Hacé el test (es de @agustinviglianchino):`, url: URL_TEST };
+  try { if (navigator.share) { await navigator.share(data); return; } } catch (e) { return; }
+  try { await navigator.clipboard.writeText(`${data.text} ${URL_TEST}`); $("msg").textContent = "✅ Link copiado: pegáselo a tu compañero."; } catch (e) { $("msg").textContent = URL_TEST; }
+};
+$("compartir").onclick = async () => {
+  contar("compartir-historia");
+  $("pasos").classList.remove("oculto");
+  $("msg").textContent = "Armando tu tarjeta…";
+  const blob = await tarjeta();
+  const file = new File([blob], `soy-${ganador}.png`, { type: "image/png" });
+  try {
+    if (navigator.canShare && navigator.canShare({ files: [file] })) { await navigator.share({ files: [file] }); $("msg").textContent = ""; return; }
+  } catch (e) { $("msg").textContent = ""; return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+  $("msg").textContent = "✅ Imagen guardada: subila a tu historia 👇";
+};
+</script>
+<script data-goatcounter="https://agustinguias.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
